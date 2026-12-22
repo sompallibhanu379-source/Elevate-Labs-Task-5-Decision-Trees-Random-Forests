@@ -1,0 +1,10 @@
+# Task 5 · Interview practice
+
+1. **How does a decision tree work?** It asks a sequence of questions about the inputs. Each answer sends a row to a different branch. A leaf predicts a class by majority vote or a number by averaging the training outcomes at that leaf. Here the first question checks whether the chest pain code is zero.
+2. **What are entropy and information gain?** Entropy measures how mixed the labels are. For two equally common classes it is one bit. A pure node has zero entropy. Information gain is parent entropy minus the weighted average child entropy. This project uses Gini impurity, another measure of how mixed a node is.
+3. **How can a random forest improve on a single tree?** Different trees see different samples and subsets of features. Averaging their estimates can reduce the effect of a bad split. Here the forest got three more test labels right than the unrestricted tree.
+4. **What is overfitting?** A model learns training details that do not generalize. The full tree got every training label right but only 45 of 61 test labels. Limit depth, increase minimum leaf size or prune, and compare choices on validation folds.
+5. **What is bagging?** Bootstrap aggregating trains models on samples drawn with replacement. Combining their predictions reduces variability. A random forest adds random feature selection at splits.
+6. **How do you visualize a tree?** Export the fitted tree with scikit-learn's export_graphviz. Render the DOT file using Graphviz. Follow the true branch left and the false branch right. The value pair counts class 0 and class 1 records at each node.
+7. **How do you interpret feature importance?** Shuffle one input at a time and check how much accuracy falls. A larger drop means the model relied more on that input in this sample. Correlated inputs can mask each other. Importance does not establish cause.
+8. **What are the pros and cons of random forests?** They capture nonlinear relationships and can reduce variance. They use more memory and computation, and explaining a whole forest is harder than following one tree.
